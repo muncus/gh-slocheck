@@ -5,7 +5,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/cli/go-gh"
+	"github.com/cli/go-gh/v2/pkg/api"
 	graphql "github.com/cli/shurcooL-graphql"
 )
 
@@ -67,7 +67,7 @@ func (p PRInfo) SinceLastUpdate() time.Duration {
 }
 
 func SearchPRs(q string, vars map[string]any) (PRSet, error) {
-	gqClient, err := gh.GQLClient(nil)
+	gqClient, err := api.DefaultGraphQLClient()
 	if err != nil {
 		return nil, fmt.Errorf("Failed to create GraphQL client: %v", err)
 	}
